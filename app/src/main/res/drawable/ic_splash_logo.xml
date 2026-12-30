@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Emerald rounded badge within the Android 12+ splash icon inner circle -->
+    <path
+        android:fillColor="#125C49"
+        android:pathData="M54,18 C73.88,18 90,34.12 90,54 C90,73.88 73.88,90 54,90 C34.12,90 18,73.88 18,54 C18,34.12 34.12,18 54,18 Z" />
+
+    <!-- Receipt card -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,33 C36,31.34 37.34,30 39,30 L61,30 C62.66,30 64,31.34 64,33 L64,71 L59.8,68.2 L55.6,71 L51.4,68.2 L47.2,71 L43,68.2 L38.8,71 L36,68.8 Z" />
+
+    <!-- Receipt lines -->
+    <path
+        android:fillColor="#125C49"
+        android:pathData="M41.5,37.5 L56.5,37.5 C57.33,37.5 58,38.17 58,39 C58,39.83 57.33,40.5 56.5,40.5 L41.5,40.5 C40.67,40.5 40,39.83 40,39 C40,38.17 40.67,37.5 41.5,37.5 Z" />
+    <path
+        android:fillColor="#B7DDD0"
+        android:pathData="M41.5,45 L58.5,45 C59.19,45 59.75,45.56 59.75,46.25 C59.75,46.94 59.19,47.5 58.5,47.5 L41.5,47.5 C40.81,47.5 40.25,46.94 40.25,46.25 C40.25,45.56 40.81,45 41.5,45 Z" />
+    <path
+        android:fillColor="#B7DDD0"
+        android:pathData="M41.5,51.5 L52.5,51.5 C53.19,51.5 53.75,52.06 53.75,52.75 C53.75,53.44 53.19,54 52.5,54 L41.5,54 C40.81,54 40.25,53.44 40.25,52.75 C40.25,52.06 40.81,51.5 41.5,51.5 Z" />
+
+    <!-- Protective shield badge -->
+    <path
+        android:fillColor="#0B3E31"
+        android:pathData="M63,50.5 L74,54.6 L74,63.5 C74,70.3 69.3,75.9 63,78.2 C56.7,75.9 52,70.3 52,63.5 L52,54.6 Z" />
+    <path
+        android:fillColor="#DFF3E7"
+        android:pathData="M63,52.8 L71.9,56.1 L71.9,63.4 C71.9,69.1 68.1,73.7 63,75.8 C57.9,73.7 54.1,69.1 54.1,63.4 L54.1,56.1 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M58.7,64.2 L61.7,67.2 L67.7,61.0"
+        android:strokeColor="#125C49"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+</vector>
