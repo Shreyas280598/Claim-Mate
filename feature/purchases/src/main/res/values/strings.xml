@@ -1,0 +1,20 @@
+<resources>
+    <string name="purchases_title">Products</string>
+    <string name="purchases_subtitle">Every bill, warranty, and return window organized.</string>
+    <string name="purchases_count_badge">%d saved</string>
+    <string name="purchases_add">Add purchase</string>
+    <string name="purchases_back">Back</string>
+    <string name="purchases_filter_all">All</string>
+    <string name="purchases_filter_warranty">Warranty</string>
+    <string name="purchases_filter_returns">Returns</string>
+    <string name="purchases_filter_archived">Archived</string>
+    <string name="purchases_empty_title">No products yet</string>
+    <string name="purchases_empty_body">Your saved products will appear here with quick access to receipts and confirmed deadlines.</string>
+    <string name="purchases_bp_invoice_title">Private invoice storage</string>
+    <string name="purchases_bp_invoice_desc">Attach PDFs or photos saved strictly inside app-private storage.</string>
+    <string name="purchases_bp_warranty_title">Confirmed warranties</string>
+    <string name="purchases_bp_warranty_desc">Track manufacturer and extended coverage periods with clear expiry states.</string>
+    <string name="purchases_bp_return_title">Return deadline alerts</string>
+    <string name="purchases_bp_return_desc">Stay ahead of pickup dates and merchant return windows.</string>
+    <string name="purchases_add_phase_note">Manual purchase entry arrives in Phase 2, followed by invoice import and on-device OCR in Phase 3.</string>
+</resources>

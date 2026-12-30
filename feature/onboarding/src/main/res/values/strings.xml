@@ -1,0 +1,15 @@
+<resources>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_brand_badge">Offline vault</string>
+    <string name="onboarding_page1_tag">Bills &amp; Invoices</string>
+    <string name="onboarding_page1_title">Keep your bills</string>
+    <string name="onboarding_page1_body">Store purchase details and receipts locally on your device so you can find any invoice in seconds.</string>
+    <string name="onboarding_page2_tag">Smart Deadlines</string>
+    <string name="onboarding_page2_title">Never miss a deadline</string>
+    <string name="onboarding_page2_body">Track confirmed warranty expiries, return windows, and maintenance schedules with optional local reminders.</string>
+    <string name="onboarding_page3_tag">Refund Clarity</string>
+    <string name="onboarding_page3_title">Track your refunds</string>
+    <string name="onboarding_page3_body">Keep a clear record of promised refunds, partial payments, and follow-up drafts without losing money.</string>
+</resources>

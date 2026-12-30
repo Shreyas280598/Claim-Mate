@@ -1,0 +1,21 @@
+<resources>
+    <string name="dashboard_title">ClaimMate</string>
+    <string name="dashboard_vault_badge">Local Vault</string>
+    <string name="dashboard_subtitle">Bills, warranties, returns &amp; refunds in one calm place.</string>
+    <string name="dashboard_add_purchase">Add purchase</string>
+    <string name="dashboard_add_refund">Add refund</string>
+    <string name="dashboard_empty_title">Your vault is ready</string>
+    <string name="dashboard_empty_body">Save a receipt or log an expected refund to start tracking confirmed deadlines offline.</string>
+    <string name="dashboard_products_label">Saved purchases</string>
+    <string name="dashboard_active_summary">%d active records stored on this device</string>
+    <string name="dashboard_quick_actions">Quick actions</string>
+    <string name="dashboard_tile_purchase_title">New purchase</string>
+    <string name="dashboard_tile_purchase_sub">Log a product &amp; bill</string>
+    <string name="dashboard_tile_refund_title">Track refund</string>
+    <string name="dashboard_tile_refund_sub">Follow promised money</string>
+    <string name="dashboard_tile_claim_title">Follow-up draft</string>
+    <string name="dashboard_tile_claim_sub">Offline claim templates</string>
+    <string name="dashboard_tile_maint_title">Maintenance</string>
+    <string name="dashboard_tile_maint_sub">Service &amp; reminders</string>
+    <string name="dashboard_privacy_strip">100% on-device • No account • Zero ads</string>
+</resources>

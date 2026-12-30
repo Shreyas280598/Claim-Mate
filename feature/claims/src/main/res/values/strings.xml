@@ -1,0 +1,5 @@
+<resources>
+    <string name="claims_draft_title">Follow-up assistant</string>
+    <string name="claims_draft_body">Offline complaint and follow-up template drafting arrives in Phase 6. No messages are ever sent without your explicit action.</string>
+    <string name="claims_back">Back</string>
+</resources>

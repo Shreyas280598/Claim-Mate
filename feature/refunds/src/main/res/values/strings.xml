@@ -1,0 +1,17 @@
+<resources>
+    <string name="claims_title">Claims</string>
+    <string name="claims_subtitle">Track promised refunds &amp; prepare merchant follow-ups.</string>
+    <string name="claims_badge">Manual ledger</string>
+    <string name="refunds_add">Add refund</string>
+    <string name="refunds_back">Back</string>
+    <string name="claims_draft_complaint">Draft follow-up</string>
+    <string name="refunds_hero_title">No open refunds</string>
+    <string name="refunds_hero_body">Record expected refunds manually, verify partial receipts, and keep reminders organized without bank access.</string>
+    <string name="refunds_tile_add_sub">Log merchant &amp; expected date</string>
+    <string name="refunds_tile_draft_sub">Create offline email template</string>
+    <string name="refunds_flow_title">How refund tracking works</string>
+    <string name="refunds_step_pending">Pending</string>
+    <string name="refunds_step_processing">Processing</string>
+    <string name="refunds_step_received">Received</string>
+    <string name="refunds_add_phase_note">Standalone and linked refund tracking with partial receipt verification arrives in Phase 5.</string>
+</resources>
