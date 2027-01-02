@@ -357,7 +357,7 @@ fun SettingsScreen(
     if (showExportWarning) {
         ConfirmationDialog(
             title = "Export sensitive data?",
-            message = "Your exported ZIP will contain purchase records, refund details, and invoice files. Once saved outside ClaimMate it is no longer app-private. This is not cloud sync.",
+            message = "Your exported ZIP will contain purchase records, refund details, and invoice files. Once saved outside Claim Mate it is no longer app-private. This is not cloud sync.",
             confirmLabel = "Choose location",
             dismissLabel = "Cancel",
             onConfirm = {

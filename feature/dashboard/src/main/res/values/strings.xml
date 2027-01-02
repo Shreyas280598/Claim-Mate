@@ -1,5 +1,5 @@
 <resources>
-    <string name="dashboard_title">ClaimMate</string>
+    <string name="dashboard_title">Claim Mate</string>
     <string name="dashboard_vault_badge">Local Vault</string>
     <string name="dashboard_subtitle">Bills, warranties, returns &amp; refunds in one calm place.</string>
     <string name="dashboard_add_purchase">Add purchase</string>

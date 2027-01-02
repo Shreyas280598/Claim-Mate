@@ -44,15 +44,15 @@ class ReminderWorker @AssistedInject constructor(
         ensureChannel(applicationContext)
 
         val (title, body) = when (ownerType) {
-            "WARRANTY" -> "Warranty deadline approaching" to "Open ClaimMate to review a confirmed warranty date."
-            "RETURN" -> "Return deadline approaching" to "Open ClaimMate to review a confirmed return window."
+            "WARRANTY" -> "Warranty deadline approaching" to "Open Claim Mate to review a confirmed warranty date."
+            "RETURN" -> "Return deadline approaching" to "Open Claim Mate to review a confirmed return window."
             "REFUND" -> if (ruleKey == "overdue_followup") {
-                "Refund follow-up reminder" to "Open ClaimMate to check an expected refund record."
+                "Refund follow-up reminder" to "Open Claim Mate to check an expected refund record."
             } else {
-                "Expected refund date" to "Open ClaimMate to review a refund you are tracking."
+                "Expected refund date" to "Open Claim Mate to review a refund you are tracking."
             }
-            "MAINTENANCE" -> "Maintenance reminder" to "Open ClaimMate to check a scheduled service item."
-            else -> "ClaimMate reminder" to "Open ClaimMate to review an upcoming deadline."
+            "MAINTENANCE" -> "Maintenance reminder" to "Open Claim Mate to check a scheduled service item."
+            else -> "Claim Mate reminder" to "Open Claim Mate to review an upcoming deadline."
         }
 
         val launchIntent = applicationContext.packageManager
@@ -115,7 +115,7 @@ class ReminderWorker @AssistedInject constructor(
                 if (manager.getNotificationChannel(CHANNEL_ID) == null) {
                     val channel = NotificationChannel(
                         CHANNEL_ID,
-                        "ClaimMate Reminders",
+                        "Claim Mate Reminders",
                         NotificationManager.IMPORTANCE_DEFAULT,
                     ).apply {
                         description = "Local reminders for warranties, returns, refunds, and maintenance."

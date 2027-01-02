@@ -7,7 +7,7 @@
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_dynamic_color_title">Dynamic Color</string>
     <string name="settings_dynamic_color_sub">Match your Android wallpaper palette (Android 12+)</string>
-    <string name="settings_dynamic_color_unavailable">Uses ClaimMate Emerald on this Android version</string>
+    <string name="settings_dynamic_color_unavailable">Uses Claim Mate Emerald on this Android version</string>
     <string name="settings_palette_label">Active palette</string>
     <string name="settings_privacy_section">Offline &amp; Privacy</string>
     <string name="settings_privacy_summary">All purchases, receipts, reminders, and drafts stay stored locally on your device. No account, cloud sync, ads, or payment tracking are used.</string>

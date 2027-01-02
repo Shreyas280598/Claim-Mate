@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">ClaimMate</string>
-    <string name="loading_app">Loading ClaimMate</string>
+    <string name="app_name">Claim Mate</string>
+    <string name="loading_app">Loading Claim Mate</string>
     <string name="nav_home">Home</string>
     <string name="nav_products">Products</string>
     <string name="nav_claims">Claims</string>
