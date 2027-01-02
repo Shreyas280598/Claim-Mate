@@ -6,7 +6,12 @@ import kotlinx.serialization.Serializable
 data object RefundsListRoute
 
 @Serializable
-data object AddRefundRoute
+data class AddRefundRoute(
+    val editRefundId: String? = null,
+    val purchaseId: String? = null,
+    val returnId: String? = null,
+    val merchant: String? = null,
+)
 
 @Serializable
 data class RefundDetailRoute(val refundId: String)

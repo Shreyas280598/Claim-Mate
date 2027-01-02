@@ -49,27 +49,35 @@ interface ReturnRepository {
 interface RefundRepository {
     fun observeRefunds(): Flow<List<Refund>>
     fun observeRefund(id: String): Flow<Refund?>
+    fun observeRefundsForPurchase(purchaseId: String): Flow<List<Refund>>
     fun observeReceiptsForRefund(refundId: String): Flow<List<RefundReceipt>>
+    fun observeAllReceipts(): Flow<List<RefundReceipt>>
     suspend fun getRefund(id: String): Refund?
+    suspend fun getReceiptsForRefund(refundId: String): List<RefundReceipt>
     suspend fun createRefund(refund: Refund): AppResult<Refund>
     suspend fun updateRefund(refund: Refund): AppResult<Refund>
     suspend fun recordReceipt(receipt: RefundReceipt): AppResult<RefundReceipt>
     suspend fun reverseReceipt(receiptId: String, reversedAt: Instant): AppResult<Unit>
+    suspend fun unlinkPurchase(purchaseId: String): AppResult<Unit>
     suspend fun deleteRefund(id: String): AppResult<Unit>
 }
 
 interface AttachmentRepository {
     fun observeAttachmentsForOwner(ownerType: AttachmentOwnerType, ownerId: String): Flow<List<Attachment>>
     suspend fun findByContentHash(contentHash: String): List<Attachment>
+    suspend fun getAttachment(attachmentId: String): Attachment?
     suspend fun saveAttachmentAndLink(attachment: Attachment, link: AttachmentLink): AppResult<Attachment>
     suspend fun linkAttachment(link: AttachmentLink): AppResult<Unit>
     suspend fun unlinkAttachment(attachmentId: String, ownerType: AttachmentOwnerType, ownerId: String): AppResult<Unit>
+    suspend fun cleanupOwnerAttachments(ownerType: AttachmentOwnerType, ownerId: String): AppResult<Unit>
 }
 
 interface MaintenanceRepository {
     fun observeSchedulesForPurchase(purchaseId: String): Flow<List<MaintenanceSchedule>>
     fun observeAllActiveSchedules(): Flow<List<MaintenanceSchedule>>
     fun observeServiceRecordsForPurchase(purchaseId: String): Flow<List<ServiceRecord>>
+    fun observeAllServiceRecords(): Flow<List<ServiceRecord>>
+    suspend fun getSchedule(id: String): MaintenanceSchedule?
     suspend fun saveSchedule(schedule: MaintenanceSchedule): AppResult<MaintenanceSchedule>
     suspend fun saveServiceRecord(record: ServiceRecord): AppResult<ServiceRecord>
     suspend fun deleteSchedule(id: String): AppResult<Unit>
@@ -78,6 +86,7 @@ interface MaintenanceRepository {
 interface FollowUpRepository {
     fun observeFollowUpsForRefund(refundId: String): Flow<List<FollowUpRecord>>
     fun observeFollowUpsForPurchase(purchaseId: String): Flow<List<FollowUpRecord>>
+    fun observeAllFollowUps(): Flow<List<FollowUpRecord>>
     suspend fun recordFollowUp(record: FollowUpRecord): AppResult<FollowUpRecord>
 }
 
@@ -87,6 +96,8 @@ interface ReminderRepository {
     suspend fun upsertRules(rules: List<ReminderRule>): AppResult<Unit>
     suspend fun updateScheduleState(id: String, state: ReminderScheduleState): AppResult<Unit>
     suspend fun disableRulesForOwner(ownerType: ReminderOwnerType, ownerId: String): AppResult<Unit>
+    suspend fun replaceRulesForOwner(ownerType: ReminderOwnerType, ownerId: String, rules: List<ReminderRule>): AppResult<Unit>
+    suspend fun deleteRulesForOwner(ownerType: ReminderOwnerType, ownerId: String): AppResult<Unit>
 }
 
 interface ActivityRepository {
@@ -104,4 +115,8 @@ interface SettingsRepository {
     suspend fun setRemindersEnabled(enabled: Boolean): AppResult<Unit>
     suspend fun setPreferredReminderTime(hour: Int, minute: Int): AppResult<Unit>
     suspend fun clearAllPreferences(): AppResult<Unit>
+}
+
+interface DataMaintenanceRepository {
+    suspend fun deleteAllData(): AppResult<Unit>
 }

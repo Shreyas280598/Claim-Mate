@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path
+        name="claimmate_staging"
+        path="claimmate_files/staging/" />
+    <files-path
+        name="claimmate_invoices"
+        path="claimmate_files/invoices/" />
+</paths>

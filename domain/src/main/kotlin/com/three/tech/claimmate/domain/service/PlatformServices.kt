@@ -2,6 +2,7 @@ package com.three.tech.claimmate.domain.service
 
 import com.three.tech.claimmate.core.common.AppResult
 import com.three.tech.claimmate.core.model.ReminderRule
+import java.time.LocalDate
 
 data class StagedFile(
     val stagingRelativePath: String,
@@ -16,6 +17,9 @@ data class OcrExtractionResult(
     val candidateMerchant: String? = null,
     val candidateInvoiceNumber: String? = null,
     val candidateOrderReference: String? = null,
+    val candidatePurchaseDate: LocalDate? = null,
+    val candidateAmountText: String? = null,
+    val candidateCurrencyCode: String? = null,
 )
 
 /**
@@ -26,20 +30,24 @@ interface OcrService {
 }
 
 /**
- * PDF page count and bitmap/text extraction contract.
+ * PDF page count and rendering contract.
  */
 interface PdfDocumentService {
-    suspend fun extractEmbeddedText(relativePath: String): AppResult<String>
     suspend fun pageCount(relativePath: String): AppResult<Int>
 }
 
 /**
- * App-private attachment storage with staged imports and orphan cleanup.
+ * App-private attachment storage with staged imports, URI sharing and orphan cleanup.
  */
 interface PrivateFileStorage {
     suspend fun stageFromUri(sourceUri: String): AppResult<StagedFile>
+    suspend fun createTempCaptureFile(): AppResult<Pair<String, String>> // (relativePath, contentUri)
+    suspend fun finalizeTempCapture(relativePath: String): AppResult<StagedFile>
     suspend fun promoteStagedFile(stagingRelativePath: String, targetId: String): AppResult<String>
+    suspend fun resolveShareableUri(relativePath: String): AppResult<String>
+    suspend fun fileExists(relativePath: String): Boolean
     suspend fun deleteRelativePath(relativePath: String): AppResult<Unit>
+    suspend fun deleteStagingFiles(): AppResult<Unit>
     suspend fun deleteAllManagedFiles(): AppResult<Unit>
 }
 
@@ -54,8 +62,8 @@ interface ReminderScheduler {
 }
 
 /**
- * User-initiated JSON and attachment export contract.
+ * User-initiated JSON + attachment ZIP export contract.
  */
 interface ExportService {
-    suspend fun exportAllData(targetUri: String): AppResult<Unit>
+    suspend fun exportAllData(targetUri: String): AppResult<Int>
 }

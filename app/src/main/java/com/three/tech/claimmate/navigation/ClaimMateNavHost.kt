@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,16 +49,23 @@ import com.three.tech.claimmate.feature.onboarding.presentation.OnboardingRouteS
 import com.three.tech.claimmate.feature.purchases.navigation.AddPurchaseRoute
 import com.three.tech.claimmate.feature.purchases.navigation.PurchaseDetailRoute
 import com.three.tech.claimmate.feature.purchases.navigation.PurchasesListRoute
-import com.three.tech.claimmate.feature.purchases.presentation.AddPurchasePlaceholderScreen
+import com.three.tech.claimmate.feature.purchases.presentation.AddEditPurchaseRouteScreen
+import com.three.tech.claimmate.feature.purchases.presentation.PurchaseDetailRouteScreen
 import com.three.tech.claimmate.feature.purchases.presentation.PurchasesRouteScreen
 import com.three.tech.claimmate.feature.refunds.navigation.AddRefundRoute
 import com.three.tech.claimmate.feature.refunds.navigation.RefundDetailRoute
 import com.three.tech.claimmate.feature.refunds.navigation.RefundsListRoute
-import com.three.tech.claimmate.feature.refunds.presentation.AddRefundPlaceholderScreen
+import com.three.tech.claimmate.feature.refunds.presentation.AddEditRefundRouteScreen
+import com.three.tech.claimmate.feature.refunds.presentation.RefundDetailRouteScreen
 import com.three.tech.claimmate.feature.refunds.presentation.RefundsRouteScreen
 import com.three.tech.claimmate.feature.settings.navigation.SettingsRoute
 import com.three.tech.claimmate.feature.settings.presentation.SettingsRouteScreen
 import kotlin.reflect.KClass
+
+data class DeepLinkTarget(
+    val ownerType: String,
+    val ownerId: String,
+)
 
 private data class TopLevelDestination(
     val id: String,
@@ -71,6 +79,10 @@ private data class TopLevelDestination(
 @Composable
 fun ClaimMateAppShell(
     onboardingCompleted: Boolean,
+    pendingSharedUri: String? = null,
+    onSharedUriConsumed: () -> Unit = {},
+    pendingDeepLink: DeepLinkTarget? = null,
+    onDeepLinkConsumed: () -> Unit = {},
 ) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -111,6 +123,25 @@ fun ClaimMateAppShell(
         ),
     )
 
+    LaunchedEffect(pendingSharedUri, onboardingCompleted) {
+        if (pendingSharedUri != null && onboardingCompleted) {
+            navController.navigate(AddPurchaseRoute(sharedUri = pendingSharedUri))
+            onSharedUriConsumed()
+        }
+    }
+
+    LaunchedEffect(pendingDeepLink, onboardingCompleted) {
+        if (pendingDeepLink != null && onboardingCompleted) {
+            when (pendingDeepLink.ownerType) {
+                "REFUND" -> navController.navigate(RefundDetailRoute(refundId = pendingDeepLink.ownerId))
+                "MAINTENANCE" -> navController.navigate(MaintenanceListRoute())
+                "WARRANTY", "RETURN", "PURCHASE" -> navController.navigate(PurchasesListRoute)
+                else -> navController.navigate(DashboardRoute)
+            }
+            onDeepLinkConsumed()
+        }
+    }
+
     val currentTopLevel = topLevelDestinations.firstOrNull { dest ->
         currentDestination?.hierarchy?.any { it.hasRoute(dest.routeClass) } == true
     }
@@ -148,16 +179,18 @@ fun ClaimMateAppShell(
 
             composable<DashboardRoute> {
                 DashboardRouteScreen(
-                    onAddPurchase = { navController.navigate(AddPurchaseRoute) },
-                    onAddRefund = { navController.navigate(AddRefundRoute) },
+                    onAddPurchase = { navController.navigate(AddPurchaseRoute()) },
+                    onAddRefund = { navController.navigate(AddRefundRoute()) },
                     onPrepareFollowUp = { navController.navigate(ComplaintDraftRoute()) },
                     onOpenMaintenance = { navController.navigate(MaintenanceListRoute()) },
+                    onOpenPurchase = { id -> navController.navigate(PurchaseDetailRoute(purchaseId = id)) },
+                    onOpenRefund = { id -> navController.navigate(RefundDetailRoute(refundId = id)) },
                 )
             }
 
             composable<PurchasesListRoute> {
                 PurchasesRouteScreen(
-                    onAddPurchase = { navController.navigate(AddPurchaseRoute) },
+                    onAddPurchase = { navController.navigate(AddPurchaseRoute()) },
                     onPurchaseSelected = { id ->
                         navController.navigate(PurchaseDetailRoute(purchaseId = id))
                     },
@@ -165,33 +198,55 @@ fun ClaimMateAppShell(
             }
 
             composable<AddPurchaseRoute> {
-                AddPurchasePlaceholderScreen(
+                AddEditPurchaseRouteScreen(
+                    onSaved = { purchaseId ->
+                        navController.popBackStack()
+                        navController.navigate(PurchaseDetailRoute(purchaseId = purchaseId))
+                    },
                     onBack = { navController.popBackStack() },
                 )
             }
 
             composable<PurchaseDetailRoute> {
-                AddPurchasePlaceholderScreen(
+                PurchaseDetailRouteScreen(
                     onBack = { navController.popBackStack() },
+                    onEditPurchase = { id -> navController.navigate(AddPurchaseRoute(editPurchaseId = id)) },
+                    onCreateLinkedRefund = { pId, retId, merchant ->
+                        navController.navigate(
+                            AddRefundRoute(purchaseId = pId, returnId = retId, merchant = merchant),
+                        )
+                    },
+                    onOpenRefund = { id -> navController.navigate(RefundDetailRoute(refundId = id)) },
+                    onDraftComplaint = { pId -> navController.navigate(ComplaintDraftRoute(purchaseId = pId)) },
+                    onOpenMaintenance = { pId -> navController.navigate(MaintenanceListRoute(purchaseId = pId)) },
                 )
             }
 
             composable<RefundsListRoute> {
                 RefundsRouteScreen(
-                    onAddRefund = { navController.navigate(AddRefundRoute) },
+                    onAddRefund = { navController.navigate(AddRefundRoute()) },
+                    onOpenRefund = { id -> navController.navigate(RefundDetailRoute(refundId = id)) },
                     onPrepareFollowUp = { navController.navigate(ComplaintDraftRoute()) },
                 )
             }
 
             composable<AddRefundRoute> {
-                AddRefundPlaceholderScreen(
+                AddEditRefundRouteScreen(
+                    onSaved = { refundId ->
+                        navController.popBackStack()
+                        navController.navigate(RefundDetailRoute(refundId = refundId))
+                    },
                     onBack = { navController.popBackStack() },
                 )
             }
 
             composable<RefundDetailRoute> {
-                AddRefundPlaceholderScreen(
+                RefundDetailRouteScreen(
                     onBack = { navController.popBackStack() },
+                    onEditRefund = { id -> navController.navigate(AddRefundRoute(editRefundId = id)) },
+                    onDraftFollowUp = { refId, pId ->
+                        navController.navigate(ComplaintDraftRoute(purchaseId = pId, refundId = refId))
+                    },
                 )
             }
 
@@ -231,10 +286,10 @@ fun ClaimMateAppShell(
             }
             val quickAction: Pair<String, () -> Unit>? = when (currentTopLevel?.id) {
                 "home", "products" -> stringResource(R.string.nav_add_purchase) to {
-                    navController.navigate(AddPurchaseRoute)
+                    navController.navigate(AddPurchaseRoute())
                 }
                 "claims" -> stringResource(R.string.nav_add_refund) to {
-                    navController.navigate(AddRefundRoute)
+                    navController.navigate(AddRefundRoute())
                 }
                 else -> null
             }

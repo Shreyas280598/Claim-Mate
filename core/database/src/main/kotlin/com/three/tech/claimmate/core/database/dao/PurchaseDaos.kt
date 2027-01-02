@@ -19,6 +19,9 @@ interface PurchaseDao {
     @Query("SELECT * FROM purchases ORDER BY purchaseDate DESC, createdAt DESC")
     fun observeAllPurchases(): Flow<List<PurchaseEntity>>
 
+    @Query("SELECT * FROM purchases ORDER BY purchaseDate DESC, createdAt DESC")
+    suspend fun getAllOnce(): List<PurchaseEntity>
+
     @Query("SELECT * FROM purchases WHERE id = :id LIMIT 1")
     fun observeById(id: String): Flow<PurchaseEntity?>
 
@@ -49,11 +52,20 @@ interface WarrantyDao {
     @Query("SELECT * FROM warranties ORDER BY confirmedEndDate ASC")
     fun observeAll(): Flow<List<WarrantyEntity>>
 
+    @Query("SELECT * FROM warranties ORDER BY confirmedEndDate ASC")
+    suspend fun getAllOnce(): List<WarrantyEntity>
+
+    @Query("SELECT * FROM warranties WHERE id = :id LIMIT 1")
+    suspend fun getById(id: String): WarrantyEntity?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: WarrantyEntity)
 
     @Query("DELETE FROM warranties WHERE id = :id")
     suspend fun deleteById(id: String)
+
+    @Query("DELETE FROM warranties")
+    suspend fun deleteAll()
 }
 
 @Dao
@@ -64,9 +76,18 @@ interface ReturnDao {
     @Query("SELECT * FROM returns ORDER BY eligibilityDeadline ASC")
     fun observeAll(): Flow<List<ReturnEntity>>
 
+    @Query("SELECT * FROM returns ORDER BY eligibilityDeadline ASC")
+    suspend fun getAllOnce(): List<ReturnEntity>
+
+    @Query("SELECT * FROM returns WHERE id = :id LIMIT 1")
+    suspend fun getById(id: String): ReturnEntity?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: ReturnEntity)
 
     @Query("DELETE FROM returns WHERE id = :id")
     suspend fun deleteById(id: String)
+
+    @Query("DELETE FROM returns")
+    suspend fun deleteAll()
 }
